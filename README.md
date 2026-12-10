@@ -1,17 +1,15 @@
-# discere2
+﻿# DISCERE 2.0
 
-A new Flutter project.
+É um aplicativo de organização de estudos para estudantes que reúne matérias, caderno digital, PDFs com grifos, flashcards com revisão espaçada, questões, Pomodoro, metas e relatórios de desempenho. Projeto em construção.
 
-## Getting Started
+## Ambiente
 
-This project is a starting point for a Flutter application.
+- Flutter 3.50.1 (Dart 3.14)
+- Alvo principal: web/PWA no Chrome
+- Java 17 (opcional, só para build Android)
 
-A few resources to get you started if this is your first Flutter project:
+## Como rodar
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+    flutter pub get
+    flutter test
+    flutter run -d chrome
