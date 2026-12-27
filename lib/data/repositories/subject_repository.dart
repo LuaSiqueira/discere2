@@ -43,18 +43,13 @@ class SubjectRepository {
     );
   }
 
-  Future<Subject> create({
-    required String name,
-    String? description,
-    bool isDemo = false,
-  }) async {
+  Future<Subject> create({required String name, String? description}) async {
     final normalized = await _validName(name);
     final now = _clock();
     final row = SubjectRow(
       id: _uuid.v4(),
       name: normalized,
       description: TextRules.optional(description),
-      isDemo: isDemo,
       createdAt: now,
       updatedAt: now,
     );
@@ -133,7 +128,6 @@ class SubjectRepository {
     id: row.id,
     name: row.name,
     description: row.description,
-    isDemo: row.isDemo,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
     archivedAt: row.archivedAt,

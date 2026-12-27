@@ -18,7 +18,7 @@ class LoadingView extends StatelessWidget {
   }
 }
 
-/// Mensagem centralizada com ícone, usada para vazio, erro e indisponível.
+/// Mensagem centralizada com ícone, usada para vazio e erro.
 class MessageView extends StatelessWidget {
   const MessageView({
     super.key,
@@ -34,16 +34,7 @@ class MessageView extends StatelessWidget {
     super.key,
     required this.title,
     this.message,
-    this.action,
     this.icon = Icons.inbox_outlined,
-  }) : isError = false;
-
-  /// Recurso ainda não disponível nesta versão.
-  const MessageView.unavailable({
-    super.key,
-    required this.title,
-    this.message,
-    this.icon = Icons.hourglass_empty,
   }) : action = null,
        isError = false;
 

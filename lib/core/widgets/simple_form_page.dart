@@ -13,7 +13,6 @@ class FormFieldSpec {
     this.maxLength,
     this.maxLines = 1,
     this.hint,
-    this.keyboardType,
   });
 
   final String label;
@@ -23,7 +22,6 @@ class FormFieldSpec {
   final int? maxLength;
   final int maxLines;
   final String? hint;
-  final TextInputType? keyboardType;
 }
 
 /// Valores preenchidos, na ordem dos campos.
@@ -130,7 +128,6 @@ class _SimpleFormPageState extends State<SimpleFormPage> {
                     controller: _controllers[i],
                     autofocus: i == 0,
                     textCapitalization: TextCapitalization.sentences,
-                    keyboardType: widget.fields[i].keyboardType,
                     maxLength: widget.fields[i].maxLength,
                     maxLines: widget.fields[i].maxLines,
                     decoration: InputDecoration(

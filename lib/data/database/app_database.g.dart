@@ -42,19 +42,6 @@ class $SubjectsTable extends Subjects
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _isDemoMeta = const VerificationMeta('isDemo');
-  @override
-  late final GeneratedColumn<bool> isDemo = GeneratedColumn<bool>(
-    'is_demo',
-    aliasedName,
-    false,
-    type: DriftSqlType.bool,
-    requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("is_demo" IN (0, 1))',
-    ),
-    defaultValue: const Constant(false),
-  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -93,7 +80,6 @@ class $SubjectsTable extends Subjects
     id,
     name,
     description,
-    isDemo,
     createdAt,
     updatedAt,
     archivedAt,
@@ -130,12 +116,6 @@ class $SubjectsTable extends Subjects
           data['description']!,
           _descriptionMeta,
         ),
-      );
-    }
-    if (data.containsKey('is_demo')) {
-      context.handle(
-        _isDemoMeta,
-        isDemo.isAcceptableOrUnknown(data['is_demo']!, _isDemoMeta),
       );
     }
     if (data.containsKey('created_at')) {
@@ -181,10 +161,6 @@ class $SubjectsTable extends Subjects
         DriftSqlType.string,
         data['${effectivePrefix}description'],
       ),
-      isDemo: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}is_demo'],
-      )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -210,9 +186,6 @@ class SubjectRow extends DataClass implements Insertable<SubjectRow> {
   final String id;
   final String name;
   final String? description;
-
-  /// Conteúdo de demonstração, identificado na interface como "Exemplo".
-  final bool isDemo;
   final DateTime createdAt;
   final DateTime updatedAt;
   final DateTime? archivedAt;
@@ -220,7 +193,6 @@ class SubjectRow extends DataClass implements Insertable<SubjectRow> {
     required this.id,
     required this.name,
     this.description,
-    required this.isDemo,
     required this.createdAt,
     required this.updatedAt,
     this.archivedAt,
@@ -233,7 +205,6 @@ class SubjectRow extends DataClass implements Insertable<SubjectRow> {
     if (!nullToAbsent || description != null) {
       map['description'] = Variable<String>(description);
     }
-    map['is_demo'] = Variable<bool>(isDemo);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     if (!nullToAbsent || archivedAt != null) {
@@ -249,7 +220,6 @@ class SubjectRow extends DataClass implements Insertable<SubjectRow> {
       description: description == null && nullToAbsent
           ? const Value.absent()
           : Value(description),
-      isDemo: Value(isDemo),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       archivedAt: archivedAt == null && nullToAbsent
@@ -267,7 +237,6 @@ class SubjectRow extends DataClass implements Insertable<SubjectRow> {
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       description: serializer.fromJson<String?>(json['description']),
-      isDemo: serializer.fromJson<bool>(json['isDemo']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
@@ -280,7 +249,6 @@ class SubjectRow extends DataClass implements Insertable<SubjectRow> {
       'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'description': serializer.toJson<String?>(description),
-      'isDemo': serializer.toJson<bool>(isDemo),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'archivedAt': serializer.toJson<DateTime?>(archivedAt),
@@ -291,7 +259,6 @@ class SubjectRow extends DataClass implements Insertable<SubjectRow> {
     String? id,
     String? name,
     Value<String?> description = const Value.absent(),
-    bool? isDemo,
     DateTime? createdAt,
     DateTime? updatedAt,
     Value<DateTime?> archivedAt = const Value.absent(),
@@ -299,7 +266,6 @@ class SubjectRow extends DataClass implements Insertable<SubjectRow> {
     id: id ?? this.id,
     name: name ?? this.name,
     description: description.present ? description.value : this.description,
-    isDemo: isDemo ?? this.isDemo,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
@@ -311,7 +277,6 @@ class SubjectRow extends DataClass implements Insertable<SubjectRow> {
       description: data.description.present
           ? data.description.value
           : this.description,
-      isDemo: data.isDemo.present ? data.isDemo.value : this.isDemo,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       archivedAt: data.archivedAt.present
@@ -326,7 +291,6 @@ class SubjectRow extends DataClass implements Insertable<SubjectRow> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('description: $description, ')
-          ..write('isDemo: $isDemo, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('archivedAt: $archivedAt')
@@ -335,15 +299,8 @@ class SubjectRow extends DataClass implements Insertable<SubjectRow> {
   }
 
   @override
-  int get hashCode => Object.hash(
-    id,
-    name,
-    description,
-    isDemo,
-    createdAt,
-    updatedAt,
-    archivedAt,
-  );
+  int get hashCode =>
+      Object.hash(id, name, description, createdAt, updatedAt, archivedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -351,7 +308,6 @@ class SubjectRow extends DataClass implements Insertable<SubjectRow> {
           other.id == this.id &&
           other.name == this.name &&
           other.description == this.description &&
-          other.isDemo == this.isDemo &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.archivedAt == this.archivedAt);
@@ -361,7 +317,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectRow> {
   final Value<String> id;
   final Value<String> name;
   final Value<String?> description;
-  final Value<bool> isDemo;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<DateTime?> archivedAt;
@@ -370,7 +325,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectRow> {
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.description = const Value.absent(),
-    this.isDemo = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.archivedAt = const Value.absent(),
@@ -380,7 +334,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectRow> {
     required String id,
     required String name,
     this.description = const Value.absent(),
-    this.isDemo = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
     this.archivedAt = const Value.absent(),
@@ -393,7 +346,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectRow> {
     Expression<String>? id,
     Expression<String>? name,
     Expression<String>? description,
-    Expression<bool>? isDemo,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<DateTime>? archivedAt,
@@ -403,7 +355,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectRow> {
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (description != null) 'description': description,
-      if (isDemo != null) 'is_demo': isDemo,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (archivedAt != null) 'archived_at': archivedAt,
@@ -415,7 +366,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectRow> {
     Value<String>? id,
     Value<String>? name,
     Value<String?>? description,
-    Value<bool>? isDemo,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<DateTime?>? archivedAt,
@@ -425,7 +375,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectRow> {
       id: id ?? this.id,
       name: name ?? this.name,
       description: description ?? this.description,
-      isDemo: isDemo ?? this.isDemo,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       archivedAt: archivedAt ?? this.archivedAt,
@@ -444,9 +393,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectRow> {
     }
     if (description.present) {
       map['description'] = Variable<String>(description.value);
-    }
-    if (isDemo.present) {
-      map['is_demo'] = Variable<bool>(isDemo.value);
     }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
@@ -469,7 +415,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectRow> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('description: $description, ')
-          ..write('isDemo: $isDemo, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('archivedAt: $archivedAt, ')
@@ -494,7 +439,6 @@ typedef $$SubjectsTableCreateCompanionBuilder = SubjectsCompanion Function({
   required String id,
   required String name,
   Value<String?> description,
-  Value<bool> isDemo,
   required DateTime createdAt,
   required DateTime updatedAt,
   Value<DateTime?> archivedAt,
@@ -504,7 +448,6 @@ typedef $$SubjectsTableUpdateCompanionBuilder = SubjectsCompanion Function({
   Value<String> id,
   Value<String> name,
   Value<String?> description,
-  Value<bool> isDemo,
   Value<DateTime> createdAt,
   Value<DateTime> updatedAt,
   Value<DateTime?> archivedAt,
@@ -532,11 +475,6 @@ class $$SubjectsTableFilterComposer
 
   ColumnFilters<String> get description => $composableBuilder(
     column: $table.description,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<bool> get isDemo => $composableBuilder(
-    column: $table.isDemo,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -580,11 +518,6 @@ class $$SubjectsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<bool> get isDemo => $composableBuilder(
-    column: $table.isDemo,
-    builder: (column) => ColumnOrderings(column),
-  );
-
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -620,9 +553,6 @@ class $$SubjectsTableAnnotationComposer
     column: $table.description,
     builder: (column) => column,
   );
-
-  GeneratedColumn<bool> get isDemo =>
-      $composableBuilder(column: $table.isDemo, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -670,7 +600,6 @@ class $$SubjectsTableTableManager
                 Value<String> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String?> description = const Value.absent(),
-                Value<bool> isDemo = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<DateTime?> archivedAt = const Value.absent(),
@@ -679,7 +608,6 @@ class $$SubjectsTableTableManager
                 id: id,
                 name: name,
                 description: description,
-                isDemo: isDemo,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 archivedAt: archivedAt,
@@ -690,7 +618,6 @@ class $$SubjectsTableTableManager
                 required String id,
                 required String name,
                 Value<String?> description = const Value.absent(),
-                Value<bool> isDemo = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
                 Value<DateTime?> archivedAt = const Value.absent(),
@@ -699,7 +626,6 @@ class $$SubjectsTableTableManager
                 id: id,
                 name: name,
                 description: description,
-                isDemo: isDemo,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 archivedAt: archivedAt,

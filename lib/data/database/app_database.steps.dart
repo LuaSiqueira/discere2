@@ -22,7 +22,6 @@ final class Schema2 extends i0.VersionedSchema {
         _column_3,
         _column_4,
         _column_5,
-        _column_6,
       ],
       attachedDatabase: database,
     ),
@@ -38,8 +37,6 @@ class Shape0 extends i0.VersionedTable {
       columnsByName['name']! as i1.GeneratedColumn<String>;
   i1.GeneratedColumn<String> get description =>
       columnsByName['description']! as i1.GeneratedColumn<String>;
-  i1.GeneratedColumn<int> get isDemo =>
-      columnsByName['is_demo']! as i1.GeneratedColumn<int>;
   i1.GeneratedColumn<int> get createdAt =>
       columnsByName['created_at']! as i1.GeneratedColumn<int>;
   i1.GeneratedColumn<int> get updatedAt =>
@@ -74,22 +71,13 @@ i1.GeneratedColumn<String> _column_2(String aliasedName) =>
     );
 i1.GeneratedColumn<int> _column_3(String aliasedName) =>
     i1.GeneratedColumn<int>(
-      'is_demo',
-      aliasedName,
-      false,
-      type: i1.DriftSqlType.int,
-      $customConstraints: 'NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1))',
-      defaultValue: const i1.CustomExpression('0'),
-    );
-i1.GeneratedColumn<int> _column_4(String aliasedName) =>
-    i1.GeneratedColumn<int>(
       'created_at',
       aliasedName,
       false,
       type: i1.DriftSqlType.int,
       $customConstraints: 'NOT NULL',
     );
-i1.GeneratedColumn<int> _column_5(String aliasedName) =>
+i1.GeneratedColumn<int> _column_4(String aliasedName) =>
     i1.GeneratedColumn<int>(
       'updated_at',
       aliasedName,
@@ -97,7 +85,7 @@ i1.GeneratedColumn<int> _column_5(String aliasedName) =>
       type: i1.DriftSqlType.int,
       $customConstraints: 'NOT NULL',
     );
-i1.GeneratedColumn<int> _column_6(String aliasedName) =>
+i1.GeneratedColumn<int> _column_5(String aliasedName) =>
     i1.GeneratedColumn<int>(
       'archived_at',
       aliasedName,

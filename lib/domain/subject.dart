@@ -8,7 +8,6 @@ class Subject {
     required this.id,
     required this.name,
     this.description,
-    this.isDemo = false,
     required this.createdAt,
     required this.updatedAt,
     this.archivedAt,
@@ -18,8 +17,6 @@ class Subject {
   final String name;
   final String? description;
 
-  /// Conteúdo de demonstração, mostrado com o selo "Exemplo".
-  final bool isDemo;
   final DateTime createdAt;
   final DateTime updatedAt;
   final DateTime? archivedAt;

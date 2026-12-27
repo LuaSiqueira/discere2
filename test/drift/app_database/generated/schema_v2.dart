@@ -33,15 +33,6 @@ class Subjects extends Table with TableInfo<Subjects, SubjectsData> {
     requiredDuringInsert: false,
     $customConstraints: 'NULL',
   );
-  late final GeneratedColumn<int> isDemo = GeneratedColumn<int>(
-    'is_demo',
-    aliasedName,
-    false,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    $customConstraints: 'NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1))',
-    defaultValue: const CustomExpression('0'),
-  );
   late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
     aliasedName,
@@ -71,7 +62,6 @@ class Subjects extends Table with TableInfo<Subjects, SubjectsData> {
     id,
     name,
     description,
-    isDemo,
     createdAt,
     updatedAt,
     archivedAt,
@@ -99,10 +89,6 @@ class Subjects extends Table with TableInfo<Subjects, SubjectsData> {
         DriftSqlType.string,
         data['${effectivePrefix}description'],
       ),
-      isDemo: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}is_demo'],
-      )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}created_at'],
@@ -133,7 +119,6 @@ class SubjectsData extends DataClass implements Insertable<SubjectsData> {
   final String id;
   final String name;
   final String? description;
-  final int isDemo;
   final int createdAt;
   final int updatedAt;
   final int? archivedAt;
@@ -141,7 +126,6 @@ class SubjectsData extends DataClass implements Insertable<SubjectsData> {
     required this.id,
     required this.name,
     this.description,
-    required this.isDemo,
     required this.createdAt,
     required this.updatedAt,
     this.archivedAt,
@@ -154,7 +138,6 @@ class SubjectsData extends DataClass implements Insertable<SubjectsData> {
     if (!nullToAbsent || description != null) {
       map['description'] = Variable<String>(description);
     }
-    map['is_demo'] = Variable<int>(isDemo);
     map['created_at'] = Variable<int>(createdAt);
     map['updated_at'] = Variable<int>(updatedAt);
     if (!nullToAbsent || archivedAt != null) {
@@ -170,7 +153,6 @@ class SubjectsData extends DataClass implements Insertable<SubjectsData> {
       description: description == null && nullToAbsent
           ? const Value.absent()
           : Value(description),
-      isDemo: Value(isDemo),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       archivedAt: archivedAt == null && nullToAbsent
@@ -188,7 +170,6 @@ class SubjectsData extends DataClass implements Insertable<SubjectsData> {
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       description: serializer.fromJson<String?>(json['description']),
-      isDemo: serializer.fromJson<int>(json['isDemo']),
       createdAt: serializer.fromJson<int>(json['createdAt']),
       updatedAt: serializer.fromJson<int>(json['updatedAt']),
       archivedAt: serializer.fromJson<int?>(json['archivedAt']),
@@ -201,7 +182,6 @@ class SubjectsData extends DataClass implements Insertable<SubjectsData> {
       'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'description': serializer.toJson<String?>(description),
-      'isDemo': serializer.toJson<int>(isDemo),
       'createdAt': serializer.toJson<int>(createdAt),
       'updatedAt': serializer.toJson<int>(updatedAt),
       'archivedAt': serializer.toJson<int?>(archivedAt),
@@ -212,7 +192,6 @@ class SubjectsData extends DataClass implements Insertable<SubjectsData> {
     String? id,
     String? name,
     Value<String?> description = const Value.absent(),
-    int? isDemo,
     int? createdAt,
     int? updatedAt,
     Value<int?> archivedAt = const Value.absent(),
@@ -220,7 +199,6 @@ class SubjectsData extends DataClass implements Insertable<SubjectsData> {
     id: id ?? this.id,
     name: name ?? this.name,
     description: description.present ? description.value : this.description,
-    isDemo: isDemo ?? this.isDemo,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
@@ -232,7 +210,6 @@ class SubjectsData extends DataClass implements Insertable<SubjectsData> {
       description: data.description.present
           ? data.description.value
           : this.description,
-      isDemo: data.isDemo.present ? data.isDemo.value : this.isDemo,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       archivedAt: data.archivedAt.present
@@ -247,7 +224,6 @@ class SubjectsData extends DataClass implements Insertable<SubjectsData> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('description: $description, ')
-          ..write('isDemo: $isDemo, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('archivedAt: $archivedAt')
@@ -256,15 +232,8 @@ class SubjectsData extends DataClass implements Insertable<SubjectsData> {
   }
 
   @override
-  int get hashCode => Object.hash(
-    id,
-    name,
-    description,
-    isDemo,
-    createdAt,
-    updatedAt,
-    archivedAt,
-  );
+  int get hashCode =>
+      Object.hash(id, name, description, createdAt, updatedAt, archivedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -272,7 +241,6 @@ class SubjectsData extends DataClass implements Insertable<SubjectsData> {
           other.id == this.id &&
           other.name == this.name &&
           other.description == this.description &&
-          other.isDemo == this.isDemo &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.archivedAt == this.archivedAt);
@@ -282,7 +250,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectsData> {
   final Value<String> id;
   final Value<String> name;
   final Value<String?> description;
-  final Value<int> isDemo;
   final Value<int> createdAt;
   final Value<int> updatedAt;
   final Value<int?> archivedAt;
@@ -291,7 +258,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectsData> {
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.description = const Value.absent(),
-    this.isDemo = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.archivedAt = const Value.absent(),
@@ -301,7 +267,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectsData> {
     required String id,
     required String name,
     this.description = const Value.absent(),
-    this.isDemo = const Value.absent(),
     required int createdAt,
     required int updatedAt,
     this.archivedAt = const Value.absent(),
@@ -314,7 +279,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectsData> {
     Expression<String>? id,
     Expression<String>? name,
     Expression<String>? description,
-    Expression<int>? isDemo,
     Expression<int>? createdAt,
     Expression<int>? updatedAt,
     Expression<int>? archivedAt,
@@ -324,7 +288,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectsData> {
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (description != null) 'description': description,
-      if (isDemo != null) 'is_demo': isDemo,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (archivedAt != null) 'archived_at': archivedAt,
@@ -336,7 +299,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectsData> {
     Value<String>? id,
     Value<String>? name,
     Value<String?>? description,
-    Value<int>? isDemo,
     Value<int>? createdAt,
     Value<int>? updatedAt,
     Value<int?>? archivedAt,
@@ -346,7 +308,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectsData> {
       id: id ?? this.id,
       name: name ?? this.name,
       description: description ?? this.description,
-      isDemo: isDemo ?? this.isDemo,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       archivedAt: archivedAt ?? this.archivedAt,
@@ -365,9 +326,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectsData> {
     }
     if (description.present) {
       map['description'] = Variable<String>(description.value);
-    }
-    if (isDemo.present) {
-      map['is_demo'] = Variable<int>(isDemo.value);
     }
     if (createdAt.present) {
       map['created_at'] = Variable<int>(createdAt.value);
@@ -390,7 +348,6 @@ class SubjectsCompanion extends UpdateCompanion<SubjectsData> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('description: $description, ')
-          ..write('isDemo: $isDemo, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('archivedAt: $archivedAt, ')
