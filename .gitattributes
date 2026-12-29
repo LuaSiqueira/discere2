@@ -1,0 +1,6 @@
+# Arquivos gerados e de terceiros, fora da contagem de linguagens do GitHub.
+web/drift_worker.js linguist-vendored
+*.g.dart linguist-generated
+*.steps.dart linguist-generated
+test/drift/app_database/generated/** linguist-generated
+drift_schemas/** linguist-generated
