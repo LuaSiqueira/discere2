@@ -1,11 +1,12 @@
 {
-    "name": "discere2",
-    "short_name": "discere2",
+    "name": "DISCERE",
+    "short_name": "DISCERE",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F5F7FA",
+    "theme_color": "#0B1F3A",
+    "description": "Organização de estudos: matérias, cadernos, flashcards, questões e Pomodoro.",
+    "lang": "pt-BR",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
