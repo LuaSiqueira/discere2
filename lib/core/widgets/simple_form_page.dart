@@ -90,10 +90,15 @@ class _SimpleFormPageState extends State<SimpleFormPage> {
       _saved = true;
       if (mounted) Navigator.of(context).pop(true);
     } on ValidationException catch (e) {
-      setState(() => _serverError = e.message);
+      // A pessoa pode ter saído da tela enquanto a gravação acontecia.
+      if (mounted) setState(() => _serverError = e.message);
     } catch (_) {
       // O texto digitado continua no formulário para nova tentativa.
-      setState(() => _serverError = 'Não foi possível salvar. Tente de novo.');
+      if (mounted) {
+        setState(
+          () => _serverError = 'Não foi possível salvar. Tente de novo.',
+        );
+      }
     } finally {
       if (mounted) setState(() => _saving = false);
     }
