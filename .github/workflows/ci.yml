@@ -1,0 +1,47 @@
+# Verificação contínua: formatação, análise estática, código gerado em dia,
+# testes e build do site. Roda em todo PR e em todo push no main.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+
+      - name: Dependências
+        run: flutter pub get --enforce-lockfile
+
+      - name: Formatação
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Análise estática
+        run: flutter analyze
+
+      - name: Código gerado em dia
+        # Falha se alguém mudou uma tabela e esqueceu de rodar o build_runner.
+        run: |
+          dart run build_runner build --delete-conflicting-outputs
+          git diff --exit-code
+
+      - name: Testes
+        run: flutter test
+
+      - name: Site
+        run: flutter build web --release --no-web-resources-cdn
